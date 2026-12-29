@@ -13,6 +13,13 @@ const { supported } = require("./runner");
 const { bindTarget, keyboard } = require("./target");
 const { safeToType } = require("./remote");
 const { terminalApprover, printable } = require("./approve");
+const { language: localeOf, translate } = require("../i18n");
+
+// The terminal follows the locale the shell reports, like the desktop app
+// follows the system language. JSON events keep the English message.
+function cliLocale(env = process.env) {
+  return localeOf(env.LC_ALL || env.LC_MESSAGES || env.LANG || "");
+}
 
 // Detected in this order. `env` both selects a provider and must be set to use
 // it. Providers without `env` run only when chosen with --provider.
@@ -37,19 +44,20 @@ const providers = {
 
 const usageError = (message) => Object.assign(Error(message), { exit: 2 });
 
-function usage(table = providers) {
-  return `Usage: opensky-cli [--provider <id>] [--model <id>] [--json] [--slow] [request…]
+function usage(table = providers, locale = "en") {
+  const tr = (text, values) => translate(locale, text, values);
+  return `${tr("Usage: opensky-cli [--provider <id>] [--model <id>] [--json] [--slow] [request…]")}
 
-Runs one request, or reads one request per line from stdin.
-Progress goes to stderr and answers to stdout.
+${tr("Runs one request, or reads one request per line from stdin.")}
+${tr("Progress goes to stderr and answers to stdout.")}
 
   --provider <id>  ${Object.keys(table).join(", ")}
-  --model <id>     Model ID. Defaults depend on the provider.
-  --json           Print NDJSON events on stdout.
-  --slow           Move the pointer slowly.
-  -h, --help       Show this help.
+  --model <id>     ${tr("Model ID. Defaults depend on the provider.")}
+  --json           ${tr("Print NDJSON events on stdout.")}
+  --slow           ${tr("Move the pointer slowly.")}
+  -h, --help       ${tr("Show this help.")}
 
-Ctrl+C cancels the current request. Press it again to exit.
+${tr("Ctrl+C cancels the current request. Press it again to exit.")}
 `;
 }
 
@@ -76,7 +84,13 @@ function parse(argv) {
   };
 }
 
-function selectProvider(options, env = process.env, table = providers) {
+function selectProvider(
+  options,
+  env = process.env,
+  table = providers,
+  locale = "en",
+) {
+  const tr = (text, values) => translate(locale, text, values);
   const id =
     options.provider ??
     Object.keys(table).find((name) => table[name].env && env[table[name].env]);
@@ -86,29 +100,32 @@ function selectProvider(options, env = process.env, table = providers) {
       .map((p) => (p.key ? `${p.env} (+ ${p.key})` : p.env));
     const local = Object.keys(table).filter((name) => !table[name].env);
     const error = usageError(
-      "No provider configured. Set " +
-        variables.join(", ") +
-        ", or pass --provider " +
-        local.join("|") +
-        ".",
+      tr(
+        "No provider configured. Set {variables}, or pass --provider {local}.",
+        {
+          variables: variables.join(", "),
+          local: local.join("|"),
+        },
+      ),
     );
     throw Object.assign(error, { unconfigured: true });
   }
   const entry = Object.hasOwn(table, id) ? table[id] : null;
   if (!entry)
     throw usageError(
-      "Unknown provider " +
-        id +
-        ". Choose " +
-        Object.keys(table).join(", ") +
-        ".",
+      tr("Unknown provider {id}. Choose {providers}.", {
+        id,
+        providers: Object.keys(table).join(", "),
+      }),
     );
   if (entry.env && !env[entry.env])
-    throw usageError("Set " + entry.env + " to use " + id + ".");
+    throw usageError(
+      tr("Set {variable} to use {id}.", { variable: entry.env, id }),
+    );
   const model = options.model ?? entry.model ?? defaults[id] ?? "";
   if (id === "custom" && !model) {
     const error = usageError(
-      "Pass --model with the model ID your gateway uses.",
+      tr("Pass --model with the model ID your gateway uses."),
     );
     // Only an auto-detected gateway may be ignored for local commands.
     if (options.provider === undefined && options.model === undefined)
@@ -130,25 +147,26 @@ function defaultDriver(platform = process.platform) {
     : require("../native");
 }
 
-function describe(event) {
+function describe(event, locale = "en") {
+  const tr = (text, values) => translate(locale, text, values);
   if (event.type === "action")
-    return "Acting: " + event.steps.map((s) => s.action).join(", ");
+    return tr("Acting: {actions}", {
+      actions: event.steps.map((s) => s.action).join(", "),
+    });
   if (event.type === "mark")
     return (
-      "Mark: " +
-      event.action +
+      tr("Mark: {action}", { action: event.action }) +
       (event.text ? " “" + event.text + "”" : "") +
-      " at " +
-      event.x +
-      ", " +
-      event.y
+      " " +
+      tr("at {x}, {y}", { x: event.x, y: event.y })
     );
   return event.text;
 }
 
 // Answers go to stdout, everything else to stderr. Streamed replies arrive as
 // growing status text, so only the first fragment of a stream is printed.
-function reporter({ json, stdout, stderr }) {
+function reporter({ json, stdout, stderr, locale = "en" }) {
+  const tr = (text, values) => translate(locale, text, values);
   let previous = "";
   // Status, marks and replies carry model text, so escape what a terminal
   // would interpret.
@@ -161,9 +179,15 @@ function reporter({ json, stdout, stderr }) {
     }
     if (event.type === "error") {
       previous = "";
-      return print(stderr, event.message);
+      return print(
+        stderr,
+        event.template ? tr(event.template, event.values) : tr(event.message),
+      );
     }
-    const text = describe(event);
+    const text =
+      event.type === "status"
+        ? tr(describe(event, locale))
+        : describe(event, locale);
     const skip =
       event.type === "status" && previous && text.startsWith(previous);
     previous = event.type === "status" ? text : "";
@@ -179,6 +203,7 @@ function createSession({
   createScreen = require("./capture").createScreen,
   createRunner = require("./runner").createRunner,
   approve = terminalApprover(),
+  locale = "en",
   remote = safeToType,
   interval = 100,
   patience = 15000,
@@ -204,6 +229,7 @@ function createSession({
     slow,
     onMark: (mark) => emit({ type: "mark", ...mark }),
   });
+  const tr = (text, values) => translate(locale, text, values);
   const shortcuts = new LocalCommands();
   const language = languageCode();
   let client, current, monitor;
@@ -222,7 +248,13 @@ function createSession({
     emit(
       result.ok
         ? { type: "done", text: result.text }
-        : { type: "error", message: result.message },
+        : {
+            type: "error",
+            message: result.message,
+            ...(result.template
+              ? { template: result.template, values: result.values }
+              : {}),
+          },
     );
     request.resolve(result);
   }
@@ -245,7 +277,7 @@ function createSession({
       try {
         const point = await screen.cursor();
         if (id === monitor && (moved(point) || driver.typing()))
-          halt("Paused · You took control");
+          halt(tr("Paused · You took control"));
       } catch (e) {
         if (id === monitor) halt(e.message);
       } finally {
@@ -268,7 +300,7 @@ function createSession({
     status(text) {
       if (current && text) emit({ type: "status", text });
     },
-    selected: (model) => callbacks.status("Model: " + model),
+    selected: (model) => callbacks.status(tr("Model: {model}", { model })),
     async frame() {
       const request = current;
       if (!request) return "";
@@ -291,7 +323,7 @@ function createSession({
     error(message) {
       client = null;
       if (provider.id === "chatgpt" && /Sign in with ChatGPT/.test(message))
-        message += " Run codex login first.";
+        message += " " + tr("Run codex login first.");
       settle(current, { ok: false, message });
     },
   };
@@ -330,7 +362,9 @@ function createSession({
         remote: (window) => remote(window, screen),
         onWait: () =>
           callbacks.status(
-            "Allowed. Waiting until the target is visible and focused again…",
+            tr(
+              "Allowed. Waiting until the target is visible and focused again…",
+            ),
           ),
       });
       try {
@@ -343,7 +377,7 @@ function createSession({
         if (!e.retarget || signal.aborted) throw e;
         rest = target.steps.slice(target.steps.indexOf(e.retarget));
         callbacks.status(
-          "The target changed after a click. Asking about the rest…",
+          tr("The target changed after a click. Asking about the rest…"),
         );
       }
     }
@@ -355,25 +389,25 @@ function createSession({
     if (desktopCommand(text))
       return settle(request, {
         ok: false,
-        message: "Type computer commands in the bar.",
+        message: tr("Type computer commands in the bar."),
       });
     // Also keeps an incomplete one out of an existing conversation.
     if (browserCommand(text))
       return settle(request, {
         ok: false,
-        message: "Type browser commands in the bar.",
+        message: tr("Type browser commands in the bar."),
       });
     if (isWorkflow(text) || numberCommand(text) !== undefined) {
       return settle(request, {
         ok: false,
-        message: "Workflows and numbered controls need the desktop app.",
+        message: tr("Workflows and numbered controls need the desktop app."),
       });
     }
     if (step) {
       const result = await callbacks.act([step], true);
       if (request !== current) return;
       shortcuts.completed(step);
-      return settle(request, { ok: true, text: result || "Done" });
+      return settle(request, { ok: true, text: result || tr("Done") });
     }
     if (provider.missing) throw provider.missing;
     client ??= new provider.Client(provider.key, callbacks);
@@ -396,13 +430,19 @@ function createSession({
         Promise.resolve(acting)
           .then(() => request === current && start(request, text))
           .catch((e) =>
-            settle(request, { ok: false, message: e.message, exit: e.exit }),
+            settle(request, {
+              ok: false,
+              message: e.message,
+              template: e.template,
+              values: e.values,
+              exit: e.exit,
+            }),
           );
       });
     },
-    cancel: () => halt("Cancelled", true),
+    cancel: () => halt(tr("Cancelled"), true),
     close() {
-      halt("Cancelled", true);
+      halt(tr("Cancelled"), true);
       client?.close();
       client = null;
       return Promise.allSettled(pending);
@@ -422,21 +462,25 @@ async function main({
 } = {}) {
   // Read provider settings once, as the app does. Input helpers and launched
   // apps inherit what is left, and none of them needs a key.
+  const locale = cliLocale(env);
+  const tr = (text, values) => translate(locale, text, values);
   const settings = takeProviderEnvironment(env);
   let options, provider;
   try {
     options = parse(argv);
   } catch (e) {
-    stderr.write(e.message + "\nRun opensky-cli --help for usage.\n");
+    stderr.write(
+      e.message + "\n" + tr("Run opensky-cli --help for usage.") + "\n",
+    );
     return 2;
   }
   if (options.help) {
-    stdout.write(usage(table));
+    stdout.write(usage(table, locale));
     return 0;
   }
-  const emit = reporter({ json: options.json, stdout, stderr });
+  const emit = reporter({ json: options.json, stdout, stderr, locale });
   try {
-    provider = selectProvider(options, settings, table);
+    provider = selectProvider(options, settings, table, locale);
   } catch (e) {
     // Built-in commands need no model, so only a request that does fails.
     if (!e.unconfigured) {
@@ -445,13 +489,14 @@ async function main({
     }
     provider = { missing: e };
   }
-  const { approve = terminalApprover() } = deps;
+  const { approve = terminalApprover({ locale }) } = deps;
   let session, input;
   try {
     session = createSession({
       provider,
       emit,
       slow: options.slow,
+      locale,
       ...deps,
       // When stdin is the terminal too, don't let it read the answer.
       async approve(...args) {
