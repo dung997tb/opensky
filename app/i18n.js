@@ -3455,10 +3455,10 @@ const vietnamese = {
   "Paused · Open the app in Wayland mode to type.":
     "Tạm dừng · Mở ứng dụng ở chế độ Wayland để gõ.",
   "Opensky checks one picture of your screen on this computer, then discards it.":
-    "Opensky kiểm tra một ảnh màn hình của bạn ngay trên máy này, rồi xoá đi.",
+    "Opensky kiểm tra một ảnh màn hình của bạn ngay trên máy này, rồi xóa đi.",
   "Check screen": "Kiểm tra màn hình",
   "Replace text in “{name}”?": "Thay văn bản trong “{name}”?",
-  "Choose an option for “{name}”?": "Chọn một tuỳ chọn cho “{name}”?",
+  "Choose an option for “{name}”?": "Chọn một tùy chọn cho “{name}”?",
   "Inside “{scope}”.": "Bên trong “{scope}”.",
   "Opensky couldn’t confirm the change. Check the page before continuing.":
     "Opensky không xác nhận được thay đổi. Hãy kiểm tra trang trước khi tiếp tục.",
@@ -3499,7 +3499,7 @@ const vietnamese = {
   "Type “learn workflow” followed by a short name.":
     "Gõ “learn workflow” rồi đến một tên ngắn.",
   "Type browser commands in the bar.": "Gõ lệnh trình duyệt vào thanh lệnh.",
-  Cancelled: "Đã huỷ",
+  Cancelled: "Đã hủy",
   "Paused · Waiting for a new screen.": "Tạm dừng · Đang chờ màn hình mới.",
   "Opensky did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
     "Opensky đã làm phần đầu, nhưng không biết đã xong chưa. Hãy kiểm tra màn hình, rồi yêu cầu bước tiếp theo.",
@@ -3514,7 +3514,7 @@ const vietnamese = {
   "Checking for updates…": "Đang kiểm tra cập nhật…",
   "Opensky is up to date": "Opensky đã ở phiên bản mới nhất",
   "You’re running {version}. No newer compatible download is available.":
-    "Bạn đang dùng {version}. Không có bản tải xuống mới hơn tương thích.",
+    "Bạn đang dùng {version}. Không có bản tải xuống tương thích mới hơn.",
   "Opensky {version} is available": "Đã có Opensky {version}",
   "Current version {version}. Download the update now? You’ll choose when to restart.":
     "Phiên bản hiện tại {version}. Tải bản cập nhật xuống ngay? Bạn sẽ chọn lúc khởi động lại.",
@@ -3576,23 +3576,23 @@ const vietnamese = {
   "This needs the Opensky app for macOS or Windows. Connect Ollama or another server instead.":
     "Việc này cần ứng dụng Opensky cho macOS hoặc Windows. Thay vào đó, hãy kết nối Ollama hoặc một máy chủ khác.",
   "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
-    "Mô hình này cần nhiều bộ nhớ hơn {computer} có. ChatGPT hoặc khoá API sẽ hợp ở đây.",
-  "Paste a key": "Dán một khoá",
+    "Mô hình này cần nhiều bộ nhớ hơn {computer} có. ChatGPT hoặc khóa API sẽ hợp ở đây.",
+  "Paste a key": "Dán một khóa",
   "Checking…": "Đang kiểm tra…",
   "Not accepted": "Không được chấp nhận",
   "Encrypted on {computer}. Only ever sent to {service}, never to Opensky.":
     "Được mã hoá trên {computer}. Chỉ gửi tới {service}, không bao giờ gửi tới Opensky.",
   "Encrypted on {computer}. Only ever sent to the service it belongs to.":
-    "Được mã hoá trên {computer}. Chỉ gửi tới dịch vụ mà khoá thuộc về.",
+    "Được mã hoá trên {computer}. Chỉ gửi tới dịch vụ mà khóa thuộc về.",
   "A few services use keys like this. Which one is yours from?":
-    "Một số dịch vụ dùng khoá như thế này. Khoá của bạn là của dịch vụ nào?",
+    "Một số dịch vụ dùng khóa như thế này. Khóa của bạn là của dịch vụ nào?",
   "Opensky doesn’t recognize this key. It works with keys from":
-    "Opensky không nhận ra khoá này. Opensky dùng được khoá của",
+    "Opensky không nhận ra khóa này. Opensky dùng được khóa của",
   "Works with keys from these. Choose one to get a key.":
-    "Dùng được khoá của các dịch vụ này. Chọn một dịch vụ để lấy khoá.",
-  "Paste your API key": "Dán khoá API của bạn",
+    "Dùng được khóa của các dịch vụ này. Chọn một dịch vụ để lấy khóa.",
+  "Paste your API key": "Dán khóa API của bạn",
   "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.":
-    "Opensky nhận ra khoá của ai và gợi ý một mô hình. Bạn sẽ thấy thêm lựa chọn trong Cài đặt.",
+    "Opensky nhận ra khóa của ai và gợi ý một mô hình. Bạn sẽ thấy thêm lựa chọn trong Cài đặt.",
   "Server address": "Địa chỉ máy chủ",
   "Enter a base URL like https://gateway.example.com/v1 without credentials, a query or a fragment.":
     "Nhập URL cơ sở như https://gateway.example.com/v1, không kèm thông tin đăng nhập, chuỗi truy vấn hay fragment.",
@@ -3600,7 +3600,7 @@ const vietnamese = {
     "Dùng địa chỉ bắt đầu bằng https://. Không có https:// thì chỉ máy chủ trong mạng của bạn mới được phép.",
   "Enter the base URL without repeated /chat/completions paths.":
     "Nhập URL cơ sở, không lặp lại đường dẫn /chat/completions.",
-  "Key, only if your server needs one": "Khoá, chỉ khi máy chủ của bạn cần",
+  "Key, only if your server needs one": "Khóa, chỉ khi máy chủ của bạn cần",
   Connect: "Kết nối",
   "This address isn’t encrypted. Fine at home, but others on a shared network could see what’s sent.":
     "Địa chỉ này không được mã hoá. Dùng ở nhà thì ổn, nhưng người khác trên mạng dùng chung có thể thấy nội dung được gửi.",
@@ -3679,10 +3679,10 @@ const vietnamese = {
   "No answer, so Opensky stopped": "Không có phản hồi, nên Opensky đã dừng",
   Stopped: "Đã dừng",
   "Opensky waits 24 seconds, then cancels to be safe.":
-    "Opensky chờ 24 giây, rồi huỷ để an toàn.",
+    "Opensky chờ 24 giây, rồi hủy để an toàn.",
   "Everything is still as it was, in case you cancelled by accident.":
-    "Mọi thứ vẫn như cũ, phòng khi bạn huỷ nhầm.",
-  Discard: "Bỏ qua",
+    "Mọi thứ vẫn như cũ, phòng khi bạn hủy nhầm.",
+  Discard: "Bỏ",
   "Ask me again": "Hỏi lại tôi",
   "Did that work?": "Đã được chưa?",
   "Opensky couldn’t confirm the result. It stopped to avoid a second click.":
@@ -3712,8 +3712,8 @@ const vietnamese = {
     "Không tải được trình kết nối ChatGPT xuống. Hãy kiểm tra kết nối internet của bạn.",
   "Unexpected sign-in location.": "Địa chỉ đăng nhập bất thường.",
   "Sign-in timed out. Try again.": "Đăng nhập quá thời gian chờ. Hãy thử lại.",
-  "Sign-in was cancelled.": "Việc đăng nhập đã bị huỷ.",
-  "Sign-in cancelled.": "Đăng nhập đã huỷ.",
+  "Sign-in was cancelled.": "Việc đăng nhập đã bị hủy.",
+  "Sign-in cancelled.": "Đăng nhập đã hủy.",
   "Turn on Voice first.": "Bật Giọng nói trước.",
   "That setting couldn’t be changed.": "Không đổi được cài đặt đó.",
   "Opensky couldn’t see the screen.": "Opensky không nhìn thấy màn hình.",
@@ -3993,7 +3993,7 @@ const vietnamese = {
   Switch: "Đổi",
   "Switch AI": "Đổi AI",
   Suggested: "Đề xuất",
-  "More models": "Thêm mô hình",
+  "More models": "Mô hình khác",
   Speed: "Tốc độ",
   "Fast uses more of your plan": "Nhanh dùng nhiều hạn mức gói của bạn hơn",
   Normal: "Thường",
