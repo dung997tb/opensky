@@ -445,6 +445,9 @@ const korean = {
   "Any keys": "모든 키",
   "Where you’re typing": "입력 중인 곳",
   "Then “Click 6”": "그런 다음 “Click 6”",
+  "Then the name of a row": "그런 다음 항목 이름",
+  "Say a name you see, or “Close”.": "보이는 이름이나 “닫기”를 말하세요.",
+  "Say “Turn off” and the name.": "이름 뒤에 “꺼 줘”라고 말하세요.",
   "To the clipboard": "클립보드로",
   "Seconds of video": "초 길이의 영상",
   "The local model isn’t part of this version of Opensky.":
@@ -575,6 +578,11 @@ const korean = {
   "Say it instead of typing": "입력하는 대신 말하세요",
   "You can still type": "계속 입력할 수 있습니다",
   "Start listening when Opensky opens": "Opensky를 열 때 듣기 시작",
+  "Start with “Hey Opensky”": "“Hey Opensky”로 시작",
+  "Say it to begin without touching anything": "손을 대지 않고 말로 시작합니다",
+  "The microphone stays on. Only {computer} listens for it.":
+    "마이크가 계속 켜져 있습니다. {computer}에서만 이 말을 듣습니다.",
+  "Waiting for “Hey Opensky”": "“Hey Opensky”를 기다리는 중",
   "{service} hears you directly while you talk.":
     "말하는 동안 {service}에서 음성을 직접 듣습니다.",
   "Turn speech into text on {computer}": "{computer}에서 음성을 텍스트로 변환",
@@ -726,8 +734,8 @@ const korean = {
     "원하는 것을 말하거나 입력하세요. Opensky가 화면을 보고 대신 클릭합니다.",
   "Set up Opensky": "Opensky 설정하기",
   "Voice needs one more step": "음성을 쓰려면 한 단계가 더 필요합니다",
-  "The built-in voice isn’t in the Linux app yet. You can add it with a short guide, or type for now.":
-    "Linux 앱에는 아직 내장 음성 기능이 없습니다. 짧은 안내를 따라 추가하거나 지금은 입력하세요.",
+  "This copy of Opensky came without speech. You can add it with a short guide, or type for now.":
+    "이 Opensky에는 음성 기능이 들어 있지 않습니다. 짧은 안내를 따라 추가하거나 지금은 입력하세요.",
   "Open the guide": "안내 열기",
   "Type for now": "지금은 입력하기",
   "The microphone is off": "마이크가 꺼져 있습니다",
@@ -800,11 +808,10 @@ const korean = {
     "권한을 주거나 약관에 동의하게 될 수 있습니다.",
   "Click here?": "여기를 클릭할까요?",
   Allow: "허용",
-  "Click Allow or press {keys}. Voice can’t approve this.":
-    "‘허용’을 클릭하거나 {keys} 키를 누르세요. 이 작업은 음성으로 승인할 수 없습니다.",
-  "Click Allow to continue. Voice can’t approve this.":
-    "계속하려면 ‘허용’을 클릭하세요. 이 작업은 음성으로 승인할 수 없습니다.",
-  "Say “Allow” or “{no}”": "“허용” 또는 “{no}”이라고 말하세요",
+  "Allow {number}": "허용 {number}",
+  "Say “{yes}” or “{no}”": "“{yes}” 또는 “{no}”이라고 말하세요",
+  "Say “Scroll down” to read on":
+    "계속 읽으려면 “아래로 스크롤”이라고 말하세요",
   "{keys} allows. Esc cancels.": "{keys} 키로 허용하고 Esc 키로 취소합니다.",
   "Waiting for you": "응답을 기다리는 중",
   "Scroll to the end first": "먼저 끝까지 스크롤하세요",
@@ -884,6 +891,14 @@ const korean = {
     "일치하는 번호가 없습니다. “show numbers”를 사용하세요.",
   "No supported controls found in the active window.":
     "활성 창에서 지원되는 컨트롤을 찾지 못했습니다.",
+  "Numbers need at-spi2-core, python3-dbus and python3-xlib. Install them, then try again.":
+    "번호를 표시하려면 at-spi2-core, python3-dbus, python3-xlib가 필요합니다. 설치한 다음 다시 시도하세요.",
+  "This desktop can’t show numbers yet. Say what to click instead.":
+    "이 데스크톱에서는 아직 번호를 표시할 수 없습니다. 대신 클릭할 항목을 말하세요.",
+  "Button names": "버튼 이름",
+  "Opensky can number buttons.": "버튼에 번호를 붙일 수 있습니다.",
+  "Install at-spi2-core, python3-dbus and python3-xlib.":
+    "at-spi2-core, python3-dbus, python3-xlib를 설치하세요.",
   "Stop live sharing before showing numbers.":
     "번호를 표시하려면 먼저 실시간 공유를 중지하세요.",
 
@@ -1184,6 +1199,9 @@ const korean = {
   "Pointer outside the primary display.":
     "포인터가 기본 디스플레이 밖에 있습니다.",
   "at {x}, {y}": "{x}, {y} 위치",
+  "Pass --provider with a provider ID.":
+    "제공자 ID와 함께 --provider를 전달하세요.",
+  "Pass --model with a model ID.": "모델 ID와 함께 --model을 전달하세요.",
 };
 
 const simplifiedChinese = {
@@ -1586,6 +1604,9 @@ const simplifiedChinese = {
   "Any keys": "任意按键",
   "Where you’re typing": "你正在输入的位置",
   "Then “Click 6”": "然后说“Click 6”",
+  "Then the name of a row": "然后说选项名称",
+  "Say a name you see, or “Close”.": "请说出这里的名称，或说“关闭”。",
+  "Say “Turn off” and the name.": "请说“关闭”，再说名称。",
   "To the clipboard": "复制到剪贴板",
   "Seconds of video": "秒视频",
   "The local model isn’t part of this version of Opensky.":
@@ -1705,6 +1726,11 @@ const simplifiedChinese = {
   "Say it instead of typing": "用说话代替打字",
   "You can still type": "你仍可以打字",
   "Start listening when Opensky opens": "打开 Opensky 时开始聆听",
+  "Start with “Hey Opensky”": "说“Hey Opensky”开始",
+  "Say it to begin without touching anything": "不用动手，说出来就能开始",
+  "The microphone stays on. Only {computer} listens for it.":
+    "麦克风会一直开着。只有{computer}在听这句话。",
+  "Waiting for “Hey Opensky”": "正在等待“Hey Opensky”",
   "{service} hears you directly while you talk.":
     "说话时，{service} 会直接听到你的声音。",
   "Turn speech into text on {computer}": "在{computer}上把语音转成文字",
@@ -1847,8 +1873,8 @@ const simplifiedChinese = {
     "说出或输入你的需求。Opensky 会查看屏幕并替你点按。",
   "Set up Opensky": "设置 Opensky",
   "Voice needs one more step": "语音还需要一步",
-  "The built-in voice isn’t in the Linux app yet. You can add it with a short guide, or type for now.":
-    "Linux 应用尚未内置语音。你可以按简短指南添加，或者先用打字。",
+  "This copy of Opensky came without speech. You can add it with a short guide, or type for now.":
+    "这份 Opensky 没有内置语音。你可以按简短指南添加，或者先用打字。",
   "Open the guide": "打开指南",
   "Type for now": "先用打字",
   "The microphone is off": "麦克风已关闭",
@@ -1918,11 +1944,9 @@ const simplifiedChinese = {
   "This can give access or accept terms.": "这可能会授予权限或接受条款。",
   "Click here?": "点按这里？",
   Allow: "允许",
-  "Click Allow or press {keys}. Voice can’t approve this.":
-    "点按“允许”或按下 {keys}。此操作无法用语音批准。",
-  "Click Allow to continue. Voice can’t approve this.":
-    "点按“允许”以继续。此操作无法用语音批准。",
-  "Say “Allow” or “{no}”": "说“允许”或“{no}”",
+  "Allow {number}": "允许{number}",
+  "Say “{yes}” or “{no}”": "说“{yes}”或“{no}”",
+  "Say “Scroll down” to read on": "说“向下滚动”继续阅读",
   "{keys} allows. Esc cancels.": "按 {keys} 允许，按 Esc 取消。",
   "Waiting for you": "等待你的回应",
   "Scroll to the end first": "请先滚动到末尾",
@@ -1967,6 +1991,14 @@ const simplifiedChinese = {
     "找不到匹配的编号。请尝试“show numbers”。",
   "No supported controls found in the active window.":
     "当前窗口中没有找到支持的控件。",
+  "Numbers need at-spi2-core, python3-dbus and python3-xlib. Install them, then try again.":
+    "显示编号需要 at-spi2-core、python3-dbus 和 python3-xlib。请安装后重试。",
+  "This desktop can’t show numbers yet. Say what to click instead.":
+    "此桌面还不能显示编号。请直接说出要点击的内容。",
+  "Button names": "按钮名称",
+  "Opensky can number buttons.": "Opensky 可以为按钮编号。",
+  "Install at-spi2-core, python3-dbus and python3-xlib.":
+    "请安装 at-spi2-core、python3-dbus 和 python3-xlib。",
   "Stop live sharing before showing numbers.": "请先停止实时共享，再显示编号。",
 
   Language: "语言",
@@ -2316,6 +2348,8 @@ const simplifiedChinese = {
     "{file} 运行失败。检查桌面会话和权限。",
   "Pointer outside the primary display.": "指针在主显示器之外。",
   "at {x}, {y}": "在 {x}, {y}",
+  "Pass --provider with a provider ID.": "传入 --provider 和提供方 ID。",
+  "Pass --model with a model ID.": "传入 --model 和模型 ID。",
 };
 
 const traditionalChinese = {
@@ -2718,6 +2752,9 @@ const traditionalChinese = {
   "Any keys": "任意按鍵",
   "Where you’re typing": "你正在輸入的位置",
   "Then “Click 6”": "然後說「Click 6」",
+  "Then the name of a row": "然後說選項名稱",
+  "Say a name you see, or “Close”.": "請說出這裡的名稱，或說「關閉」。",
+  "Say “Turn off” and the name.": "請說「關閉」，再說名稱。",
   "To the clipboard": "複製到剪貼簿",
   "Seconds of video": "錄影秒數",
   "The local model isn’t part of this version of Opensky.":
@@ -2837,6 +2874,11 @@ const traditionalChinese = {
   "Say it instead of typing": "以語音代替打字",
   "You can still type": "你仍可以打字",
   "Start listening when Opensky opens": "開啟 Opensky 時開始聆聽",
+  "Start with “Hey Opensky”": "說「Hey Opensky」開始",
+  "Say it to begin without touching anything": "不用動手，說出來就能開始",
+  "The microphone stays on. Only {computer} listens for it.":
+    "麥克風會一直開著。只有{computer}在聽這句話。",
+  "Waiting for “Hey Opensky”": "正在等待「Hey Opensky」",
   "{service} hears you directly while you talk.":
     "說話時，{service} 會直接聽到你的聲音。",
   "Turn speech into text on {computer}": "在{computer}上把語音轉成文字",
@@ -2980,8 +3022,8 @@ const traditionalChinese = {
     "說出或輸入你的需求。Opensky 會查看螢幕並替你點按。",
   "Set up Opensky": "設定 Opensky",
   "Voice needs one more step": "語音還需要一步",
-  "The built-in voice isn’t in the Linux app yet. You can add it with a short guide, or type for now.":
-    "Linux 應用程式尚未內建語音。你可以依簡短指南加入，或先用打字。",
+  "This copy of Opensky came without speech. You can add it with a short guide, or type for now.":
+    "這份 Opensky 沒有內建語音。你可以依簡短指南加入，或先用打字。",
   "Open the guide": "開啟指南",
   "Type for now": "先改用打字",
   "The microphone is off": "麥克風已關閉",
@@ -3051,11 +3093,9 @@ const traditionalChinese = {
   "This can give access or accept terms.": "這可能會授予權限或接受條款。",
   "Click here?": "要按一下這裡嗎？",
   Allow: "允許",
-  "Click Allow or press {keys}. Voice can’t approve this.":
-    "按一下「允許」或按下 {keys}。這項操作無法用語音核准。",
-  "Click Allow to continue. Voice can’t approve this.":
-    "按一下「允許」以繼續。這項操作無法用語音核准。",
-  "Say “Allow” or “{no}”": "說「允許」或「{no}」",
+  "Allow {number}": "允許{number}",
+  "Say “{yes}” or “{no}”": "說「{yes}」或「{no}」",
+  "Say “Scroll down” to read on": "說「向下捲動」繼續閱讀",
   "{keys} allows. Esc cancels.": "按 {keys} 允許，按 Esc 取消。",
   "Waiting for you": "正在等你回應",
   "Scroll to the end first": "請先捲動到最後",
@@ -3100,6 +3140,14 @@ const traditionalChinese = {
     "找不到相符的編號。請試試「show numbers」。",
   "No supported controls found in the active window.":
     "目前的視窗中找不到支援的控制項。",
+  "Numbers need at-spi2-core, python3-dbus and python3-xlib. Install them, then try again.":
+    "顯示編號需要 at-spi2-core、python3-dbus 和 python3-xlib。請安裝後重試。",
+  "This desktop can’t show numbers yet. Say what to click instead.":
+    "此桌面還不能顯示編號。請直接說出要點擊的內容。",
+  "Button names": "按鈕名稱",
+  "Opensky can number buttons.": "Opensky 可以為按鈕編號。",
+  "Install at-spi2-core, python3-dbus and python3-xlib.":
+    "請安裝 at-spi2-core、python3-dbus 和 python3-xlib。",
   "Stop live sharing before showing numbers.": "請先停止即時分享，再顯示編號。",
 
   Language: "語言",
@@ -3449,6 +3497,8 @@ const traditionalChinese = {
     "{file} 執行失敗。檢查桌面工作階段和權限。",
   "Pointer outside the primary display.": "指標在主顯示器之外。",
   "at {x}, {y}": "在 {x}, {y}",
+  "Pass --provider with a provider ID.": "傳入 --provider 和提供者 ID。",
+  "Pass --model with a model ID.": "傳入 --model 和模型 ID。",
 };
 
 const vietnamese = {
@@ -4178,8 +4228,6 @@ const vietnamese = {
     "Nói điều bạn muốn, hoặc gõ ra. Opensky nhìn màn hình của bạn và nhấp thay bạn.",
   "Set up Opensky": "Thiết lập Opensky",
   "Voice needs one more step": "Giọng nói cần thêm một bước nữa",
-  "The built-in voice isn’t in the Linux app yet. You can add it with a short guide, or type for now.":
-    "Giọng nói tích hợp chưa có trong ứng dụng Linux. Bạn có thể thêm theo hướng dẫn ngắn, hoặc tạm thời gõ.",
   "Open the guide": "Mở hướng dẫn",
   "Type for now": "Tạm thời gõ",
   "The microphone is off": "Micrô đang tắt",
@@ -4252,11 +4300,6 @@ const vietnamese = {
     "Thao tác này có thể cấp quyền truy cập hoặc chấp nhận điều khoản.",
   "Click here?": "Bấm vào đây?",
   Allow: "Cho phép",
-  "Click Allow or press {keys}. Voice can’t approve this.":
-    "Bấm Cho phép hoặc nhấn {keys}. Không thể phê duyệt việc này bằng giọng nói.",
-  "Click Allow to continue. Voice can’t approve this.":
-    "Bấm Cho phép để tiếp tục. Không thể phê duyệt việc này bằng giọng nói.",
-  "Say “Allow” or “{no}”": "Nói “Cho phép” hoặc “{no}”",
   "{keys} allows. Esc cancels.": "{keys} để cho phép. Esc để hủy.",
   "Waiting for you": "Đang chờ bạn phản hồi",
   "Scroll to the end first": "Hãy cuộn xuống cuối trước",
@@ -4607,6 +4650,31 @@ const vietnamese = {
     "{file} chạy thất bại. Kiểm tra phiên máy tính và quyền truy cập.",
   "Pointer outside the primary display.": "Con trỏ nằm ngoài màn hình chính.",
   "at {x}, {y}": "ở {x}, {y}",
+  "Then the name of a row": "Rồi nói tên một hàng",
+  "Say a name you see, or “Close”.": "Nói một tên bạn thấy, hoặc “Đóng”.",
+  "Say “Turn off” and the name.": "Nói “Tắt” rồi nói tên.",
+  "Start with “Hey Opensky”": "Bắt đầu bằng “Hey Opensky”",
+  "Say it to begin without touching anything":
+    "Nói câu đó để bắt đầu mà không cần chạm vào gì",
+  "The microphone stays on. Only {computer} listens for it.":
+    "Micrô vẫn bật. Chỉ {computer} lắng nghe câu đó.",
+  "Waiting for “Hey Opensky”": "Đang chờ “Hey Opensky”",
+  "This copy of Opensky came without speech. You can add it with a short guide, or type for now.":
+    "Bản Opensky này không có giọng nói tích hợp. Bạn có thể thêm theo hướng dẫn ngắn, hoặc tạm thời gõ.",
+  "Allow {number}": "Cho phép {number}",
+  "Say “{yes}” or “{no}”": "Nói “{yes}” hoặc “{no}”",
+  "Say “Scroll down” to read on": "Nói “Cuộn xuống” để đọc tiếp",
+  "Numbers need at-spi2-core, python3-dbus and python3-xlib. Install them, then try again.":
+    "Đánh số cần at-spi2-core, python3-dbus và python3-xlib. Hãy cài chúng rồi thử lại.",
+  "This desktop can’t show numbers yet. Say what to click instead.":
+    "Màn hình này chưa hiện được số. Hãy nói thứ cần bấm thay vào đó.",
+  "Button names": "Tên nút",
+  "Opensky can number buttons.": "Opensky có thể đánh số các nút.",
+  "Install at-spi2-core, python3-dbus and python3-xlib.":
+    "Hãy cài at-spi2-core, python3-dbus và python3-xlib.",
+  "Pass --provider with a provider ID.":
+    "Truyền --provider kèm ID nhà cung cấp.",
+  "Pass --model with a model ID.": "Truyền --model kèm ID mô hình.",
 };
 
 const translations = {
